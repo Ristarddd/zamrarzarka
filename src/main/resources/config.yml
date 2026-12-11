@@ -1,0 +1,173 @@
+# ═══════════════════════════════════════════════════════════════
+#                  Zamrażarka - konfiguracja
+# ═══════════════════════════════════════════════════════════════
+#
+# Kolory: używaj kodów z & (np. &a zielony, &c czerwony, &e żółty, &l pogrubienie, &r reset)
+# Po zmianach wpisz w grze lub konsoli:  /zz przeladuj
+#
+# Wszystkie komendy zobaczysz wpisując:  /zz pomoc
+
+
+# ───────────────────────────────────────────────────────────────
+# USTAWIENIA ODLICZANIA (wspólne dla wszystkich timerów)
+# ───────────────────────────────────────────────────────────────
+ustawienia:
+  # Od ilu sekund do końca pokazywać DUŻY napis na środku ekranu.
+  # Wcześniej czas pokazuje się tylko nad paskiem przedmiotów (actionbar) i na pasku bossa.
+  duzy-napis-od-sekundy: 10
+
+  # Wygląd dużej cyfry. %czas% = pozostały czas
+  format-liczby: "&e&l%czas%"
+
+  # Kolor paska na górze ekranu: BLUE, GREEN, PINK, PURPLE, RED, WHITE, YELLOW
+  kolor-paska: YELLOW
+
+  # Dźwięki (nazwy z Minecrafta, małymi literami; puste '' = brak dźwięku)
+  dzwiek-odliczania: "block.note_block.hat"
+  dzwiek-konca: "entity.player.levelup"
+
+
+# ───────────────────────────────────────────────────────────────
+# ZWYKŁE ODLICZANIE:  /zz odliczanie <sekundy> [tekst]
+# ───────────────────────────────────────────────────────────────
+odliczanie:
+  domyslny-tekst: "&7Start za"
+  pasek: true
+  koniec-tytul: "&a&lSTART!"
+  koniec-podtytul: "&7Powodzenia!"
+
+
+# ───────────────────────────────────────────────────────────────
+# GOTOWE EVENTY:  /zz event <nazwa>
+# Możesz dodawać własne - skopiuj blok i zmień nazwę.
+#
+#  czas             - ile sekund trwa odliczanie
+#  tekst            - napis pod liczbą / przy pasku
+#  zamroz           - true = na czas odliczania wszyscy gracze są zamrożeni
+#  odmroz-na-koncu  - true = po zakończeniu odliczania wszyscy zostają odmrożeni
+#  pasek            - czy pokazywać pasek na górze ekranu
+#  koniec-tytul     - duży napis po zakończeniu
+#  koniec-podtytul  - mniejszy napis po zakończeniu
+#  komendy-na-koncu - komendy wykonane przez konsolę po zakończeniu (bez /)
+# ───────────────────────────────────────────────────────────────
+eventy:
+  start-serwera:
+    czas: 30
+    tekst: "&7Serwer wystartuje za"
+    zamroz: true
+    odmroz-na-koncu: true
+    pasek: true
+    koniec-tytul: "&a&lSTART!"
+    koniec-podtytul: "&7Miłej gry!"
+    komendy-na-koncu: []
+
+  event-pvp:
+    czas: 60
+    tekst: "&cWalka PvP zaczyna się za"
+    zamroz: true
+    odmroz-na-koncu: true
+    pasek: true
+    koniec-tytul: "&c&lWALKA!"
+    koniec-podtytul: "&7Powodzenia!"
+    komendy-na-koncu:
+      - "say Event PvP wystartował!"
+
+  przerwa:
+    czas: 300
+    tekst: "&bPrzerwa kończy się za"
+    zamroz: false
+    odmroz-na-koncu: false
+    pasek: true
+    koniec-tytul: "&a&lKONIEC PRZERWY"
+    koniec-podtytul: "&7Wracamy do gry"
+    komendy-na-koncu: []
+
+  restart:
+    czas: 60
+    tekst: "&cRestart serwera za"
+    zamroz: false
+    odmroz-na-koncu: false
+    pasek: true
+    koniec-tytul: "&c&lRESTART"
+    koniec-podtytul: "&7Zaraz wracamy!"
+    # Tu możesz dodać komendę restartu, np. - "restart"
+    komendy-na-koncu: []
+
+
+# ───────────────────────────────────────────────────────────────
+# PAUZA:  /zz pauza [powód]   i   /zz wznow
+# Pauza zamraża wszystkich graczy i pokazuje im komunikat na ekranie.
+# ───────────────────────────────────────────────────────────────
+pauza:
+  tytul: "&c&lPAUZA"
+  # %powod% = powód podany w komendzie
+  podtytul: "&7%powod%"
+  domyslny-powod: "Przerwa techniczna"
+  wznow-tytul: "&a&lWZNOWIONO"
+  wznow-podtytul: "&7Możecie grać dalej"
+
+
+# ───────────────────────────────────────────────────────────────
+# OGŁOSZENIE NA EKRANIE:  /zz ogloszenie <tekst>
+# ───────────────────────────────────────────────────────────────
+ogloszenie:
+  tytul: "&6&lOGŁOSZENIE"
+  dzwiek: "block.note_block.pling"
+
+
+# ───────────────────────────────────────────────────────────────
+# CO ZAMROŻONY GRACZ MOŻE, A CZEGO NIE  (true = zablokowane)
+# Ruch jest blokowany zawsze (obracanie głową nie da się zablokować).
+# ───────────────────────────────────────────────────────────────
+zamrozenie:
+  niesmiertelny: true         # zamrożony nie dostaje obrażeń
+  blokuj-budowanie: true      # stawianie i niszczenie bloków
+  blokuj-interakcje: true     # klikanie w przedmioty, drzwi, skrzynie
+  blokuj-bicie: true          # bicie innych graczy i mobów
+  blokuj-wyrzucanie: true     # wyrzucanie przedmiotów
+  blokuj-podnoszenie: true    # podnoszenie przedmiotów z ziemi
+  blokuj-glod: true           # głód się nie zmienia
+  blokuj-teleport-perla: true # teleport perłą lub owocem refrenu
+  blokuj-czat: false          # true = zamrożony nie może pisać na czacie
+  blokuj-komendy: true        # true = zamrożony nie może używać komend
+  # Komendy dozwolone mimo blokady (bez /)
+  dozwolone-komendy:
+    - "zamrazarka"
+    - "zz"
+
+
+# ───────────────────────────────────────────────────────────────
+# WIADOMOŚCI
+# ───────────────────────────────────────────────────────────────
+wiadomosci:
+  prefix: "&8[&bZamrażarka&8] &r"
+  uzycie: "&cUżycie: &e%uzycie%"
+  nieznana-komenda: "&cNieznana komenda. Wpisz &e/zz pomoc"
+  brak-gracza: "&cNie ma na serwerze gracza &e%gracz%"
+  zla-liczba: "&cPodaj poprawną liczbę sekund (od 1 do 86400)"
+
+  zamrozono-ciebie: "&bZostałeś zamrożony. Poczekaj na odmrożenie."
+  zamrozono-wszystkich: "&aZamrożono wszystkich graczy (oprócz tych z uprawnieniem omin)."
+  zamrozono-gracza: "&aZamrożono gracza &e%gracz%"
+  odmrozono-ciebie: "&aZostałeś odmrożony!"
+  odmrozono-wszystkich: "&aOdmrożono wszystkich graczy."
+  odmrozono-gracza: "&aOdmrożono gracza &e%gracz%"
+  join-zamrozony: "&bSerwer jest teraz zamrożony. Poczekaj na odmrożenie."
+
+  odliczanie-start: "&aRozpoczęto odliczanie: &e%czas%"
+  odliczanie-stop: "&aZatrzymano odliczanie."
+  brak-odliczania: "&cNic się teraz nie odlicza."
+  lista-eventow: "&7Dostępne eventy: &e%lista%"
+  brak-eventu: "&cNie ma eventu o nazwie &e%nazwa%"
+
+  pauza-wlaczona: "&aPauza włączona. Wszyscy są zamrożeni. Wznów komendą &e/zz wznow"
+  brak-pauzy: "&cPauza nie jest włączona."
+  ogloszenie-brak-tekstu: "&cPodaj tekst ogłoszenia."
+  przeladowano: "&aKonfiguracja przeładowana."
+
+  blokada-czat: "&cJesteś zamrożony i nie możesz pisać."
+  blokada-komenda: "&cJesteś zamrożony i nie możesz używać komend."
+
+  # Napis nad paskiem przedmiotów, powtarzany zamrożonym graczom
+  zamrozony-actionbar: "&b&lJesteś zamrożony &7- poczekaj na odmrożenie"
+  pauza-actionbar: "&c&lPAUZA &7- %powod%"

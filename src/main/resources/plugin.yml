@@ -1,0 +1,20 @@
+name: Zamrazarka
+version: 1.0.0
+main: pl.zamrazarka.Zamrazarka
+api-version: '26.1'
+description: Zamrazanie graczy, odliczanie na ekranie, pauza i ogloszenia
+
+commands:
+  zamrazarka:
+    description: Glowna komenda pluginu (pomoc - /zz pomoc)
+    usage: /zz pomoc
+    aliases: [zz]
+    permission: zamrazarka.admin
+
+permissions:
+  zamrazarka.admin:
+    description: Dostep do wszystkich komend pluginu
+    default: op
+  zamrazarka.omin:
+    description: Gracz z tym uprawnieniem nie jest zamrazany przez "zamroz wszyscy" i pauze
+    default: false
